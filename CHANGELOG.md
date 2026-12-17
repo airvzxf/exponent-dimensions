@@ -7,6 +7,10 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+### Cambiado
+
+- Los tags de release deben firmarse con PGP (`.github/trusted-signers.asc`); se eliminó la verificación de firmas SSH y `.github/trusted-signers` de `release.yml`.
+
 ## [1.1.0] - 2026-11-23
 
 ### Añadido

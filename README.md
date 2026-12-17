@@ -40,7 +40,7 @@ exponent-dimensions/
 │   │   ├── release.yml                  # Release al publicar un tag vX.Y.Z firmado
 │   │   └── post-release-validation.yml  # Producción sirve el tag y pasa la prueba de humo
 │   ├── dependabot.yml
-│   └── trusted-signers                  # Llaves que pueden firmar tags
+│   └── trusted-signers.asc              # Llaves PGP que pueden firmar tags
 ├── AGENTS.md                 # Convenciones y proceso de release
 ├── CHANGELOG.md
 ├── Makefile                  # serve, lint, unit, smoke, lighthouse, check
