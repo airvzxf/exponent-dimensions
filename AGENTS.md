@@ -99,10 +99,13 @@ paso 7.
 
 ## Firma de tags
 
-`release.yml` verifica el tag con `.github/trusted-signers`, leído de
+`release.yml` verifica el tag con la lista PGP `.github/trusted-signers.asc`, leída de
 `origin/main` (no del árbol del tag) para que revocar una llave tenga
-efecto en la siguiente release. Para comprobar un tag en local:
+efecto en la siguiente release. Sólo se aceptan tags firmados con PGP.
+Para comprobar un tag en local:
 
 ```bash
-git -c gpg.format=ssh -c gpg.ssh.allowedsignersfile=.github/trusted-signers verify-tag vX.Y.Z
+git verify-tag vX.Y.Z
+# Con paridad respecto al CI:
+GNUPGHOME=$(mktemp -d) sh -c 'gpg --import .github/trusted-signers.asc && git -c gpg.format=openpgp verify-tag --raw vX.Y.Z'
 ```
